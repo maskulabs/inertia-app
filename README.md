@@ -1,0 +1,157 @@
+# Inertia App
+
+Web application based on Yii 3 and Inertia.js.
+
+<p>
+    <img src="screenshot.png" alt="Application screenshot">
+</p>
+
+## About
+
+This repository contains an application built on top of the
+[`yiisoft/app`](https://github.com/yiisoft/app) template.
+
+It includes project-specific modifications and configuration for a web application using:
+
+- PHP 8.5
+- Yii 3
+- Inertia.js
+- Vue 3
+- Vite
+
+## Requirements
+
+- PHP 8.5
+- [Composer](https://getcomposer.org/)
+- [Node.js](https://nodejs.org/) with npm
+
+## Installation
+
+### Local installation
+
+Create a project and install dependencies:
+```shell
+composer create-project maskulabs/inertia-app myproject
+cd myproject
+npm install
+```
+> [!NOTE]
+> Ensure that Composer is executed with the same PHP version that will be used to run the application.
+
+To run the app:
+```shell
+composer serve
+```
+The application should then be available at the URL printed in the console, usually:
+```text
+http://localhost:8080
+```
+## Docker
+
+> [!WARNING]
+> Docker Compose version 2.24 or newer is required.
+
+Clone the repository and install dependencies:
+```shell
+make composer update
+```
+Start the development environment:
+```shell
+make up
+```
+Stop it:
+```shell
+make down
+```
+The application will be available at:
+```text
+http://localhost
+```
+To see all available commands:
+```shell
+make help
+```
+## Useful make commands
+
+### Development
+```shell
+make build
+make up
+make down
+make stop
+make clear
+make shell
+```
+### Tools
+```shell
+make yii <command>
+make composer <command>
+make rector
+make cs-fix
+make npm <command>
+```
+### Tests and analysis
+```shell
+make test
+make test-coverage
+make codecept <command>
+make psalm
+make composer-dependency-analyser
+```
+### Production
+```shell
+make prod-build
+make prod-push
+make prod-deploy
+```
+## Directory structure
+```text
+assets/                 Asset bundle source files.
+config/                 Configuration files.
+docker/                 Docker configuration.
+frontend/               Frontend source files.
+public/                 Publicly accessible files.
+runtime/                Runtime-generated files.
+src/                    Application source code.
+tests/                  Test suite.
+vendor/                 Composer dependencies.
+Makefile                Development and deployment commands.
+yii                     Console application entry point.
+```
+## Testing
+
+The project uses [Codeception](https://codeception.com/) and PHPUnit-based tooling.
+
+For local execution:
+```shell
+./vendor/bin/codecept build
+APP_ENV=test ./yii serve > ./runtime/yii.log 2>&1 &
+./vendor/bin/codecept run
+```
+Using Docker:
+```shell
+make codecept build
+make test
+```
+## Static analysis
+
+Static analysis is available via Psalm:
+```shell
+./vendor/bin/psalm
+```
+Or with Docker:
+```shell
+make psalm
+```
+## Attribution
+
+This project is based on the
+[`yiisoft/app`](https://github.com/yiisoft/app) application template by Yii Software.
+
+## License
+
+This repository is based on software originally distributed under the BSD License.
+
+See [LICENSE.md](./LICENSE.md) for the full license text and terms applicable to the original code.
+
+Unless stated otherwise, modifications contained in this repository are distributed under the same license.
