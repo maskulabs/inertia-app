@@ -31,7 +31,7 @@ It includes project-specific modifications and configuration for a web applicati
 
 Create a project and install dependencies:
 ```shell
-composer create-project maskulabs/inertia-app myproject
+composer create-project maskulabs/inertia-app myproject --stability=dev
 cd myproject
 npm install
 ```
